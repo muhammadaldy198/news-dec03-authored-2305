@@ -454,26 +454,42 @@ SCENES = {
 LEADS = [
     ("kyiv", "UKRAINE · KYIV", RED,
      "Russian drone hits Kyiv mall; 4 killed, 30+ hurt",
-     "Obolon shopping mall struck on the third straight day of daytime attacks."),
+     "Obolon mall; third day of daytime strikes.",
+     "Why it matters: daytime civilian risk.",
+     "KYIV REPORTS · REPORTED"),
     ("temp", "CLIMATE · COPERNICUS", RED,
      "November passes 2°C: +2.05°C above pre-industrial",
-     "Preliminary Copernicus data: the first month beyond the 2°C mark."),
+     "First month beyond the 2°C mark.",
+     "Why it matters: 2°C now breached.",
+     "COPERNICUS PRELIMINARY · OFFICIAL"),
     ("india", "INDIA · PARLIAMENT", BLUE,
      "India upper house backs 550→850 seats, 177–65",
-     "Vote endorses the lower-house plan to expand parliament to 850 seats."),
+     "Lower-house expansion plan endorsed.",
+     "Why it matters: representation redrawn.",
+     "PARLIAMENT VOTE · CONFIRMED"),
 ]
 
 SMALL = [
-    ("jobs", "USA · LABOUR", TEAL, "US jobless claims 181,000", "Lowest since 1969"),
-    ("eu", "EU · MINISTERS", BLUE, "EU curb on Russian visas", "Ministers agree 8 steps"),
-    ("chip", "USA · SENATE", PURPLE, "Huang: chips smuggled", "Nvidia: chips reach China"),
-    ("gaza", "GAZA · STORM", BLUE, "Winter storm floods camps", "67 camps · 4,902 families"),
-    ("nepal", "NEPAL · FLOODS", BLUE, "Flood missing declared dead", "3,915 people confirmed"),
-    ("train", "N. KOREA · CHINA", INK, "Kim ends 3-day China visit", "Armored train home"),
-    ("congo", "DR CONGO · BURUNDI", GREEN, "Rebels force mass flight", "1,725 flee to Burundi"),
-    ("brazil", "BRAZIL · LAW", GREEN, "Security amendment enacted", "New measure now in force"),
-    ("quake", "AUSTRALIA · QLD", RED, "M5.3 quake off Queensland", "Coast shaken by tremor"),
-    ("europa", "NASA · SPACE", BLUE, "Europa Clipper Earth flyby", "Pass at about 3,200 km"),
+    ("jobs", "USA · LABOUR", TEAL, "US jobless claims 181,000", "Lowest since 1969",
+     "US OFFICIAL DATA · OFFICIAL"),
+    ("eu", "EU · MINISTERS", BLUE, "EU curb on Russian visas", "Ministers agree 8 steps",
+     "EU MINISTERS · CONFIRMED"),
+    ("chip", "USA · SENATE", PURPLE, "Huang: chips smuggled", "Nvidia: chips reach China",
+     "SENATE TESTIMONY · REPORTED"),
+    ("gaza", "GAZA · STORM", BLUE, "Winter storm floods camps", "67 camps · 4,902 families",
+     "AID REPORTS · REPORTED"),
+    ("nepal", "NEPAL · FLOODS", BLUE, "Flood missing declared dead", "3,915 people confirmed",
+     "NEPAL OFFICIALS · CONFIRMED"),
+    ("train", "N. KOREA · CHINA", INK, "Kim ends 3-day China visit", "Armored train home",
+     "STATE REPORTS · REPORTED"),
+    ("congo", "DR CONGO · BURUNDI", GREEN, "Rebels force mass flight", "1,725 flee to Burundi",
+     "AID REPORTS · REPORTED"),
+    ("brazil", "BRAZIL · LAW", GREEN, "Security amendment enacted", "New measure now in force",
+     "ENACTED LAW · CONFIRMED"),
+    ("quake", "AUSTRALIA · QLD", RED, "M5.3 quake off Queensland", "Coast shaken by tremor",
+     "SEISMIC REPORT · CONFIRMED"),
+    ("europa", "NASA · SPACE", BLUE, "Europa Clipper Earth flyby", "Pass at about 3,200 km",
+     "NASA · CONFIRMED"),
 ]
 
 BRIEFS = [
@@ -518,11 +534,11 @@ def main():
 
     # ---- masthead
     d.rectangle([MARGIN, 14, W - MARGIN, 17], fill=INK)
-    d.text((MARGIN, 24), "THE THURSDAY FRONT PAGE", font=serif_b(33), fill=INK)
-    right_text(d, "Thursday 3 December 2026", W - MARGIN, 30, sans_b(19), RED)
-    d.text((MARGIN, 64), "Every story below is dated this one day.",
+    d.text((MARGIN, 22), "Thursday 3 December 2026", font=serif_b(38), fill=INK)
+    right_text(d, "FRONT PAGE", W - MARGIN, 32, sans_b(15), RED)
+    d.text((MARGIN, 66), "The Thursday front page — every story below is dated this one day.",
            font=sans(12), fill=MUTED)
-    right_text(d, "36 stories · 13 drawn scenes", W - MARGIN, 64, sans_b(12), INK)
+    right_text(d, "36 stories · 13 drawn scenes", W - MARGIN, 66, sans_b(12), INK)
     d.rectangle([MARGIN, 84, W - MARGIN, 86], fill=INK)
 
     # ---- numbers strip
@@ -544,16 +560,20 @@ def main():
     lead_y, lead_h = 134, 252
     lead_ws = [317, 317, 318]
     lead_xs = [MARGIN, MARGIN + 329, MARGIN + 658]
-    for (kind, kicker, color, headline, deck), x, w in zip(LEADS, lead_xs, lead_ws):
+    for (kind, kicker, color, headline, deck, why, source), x, w in zip(
+            LEADS, lead_xs, lead_ws):
         d.rectangle([x, lead_y, x + w, lead_y + lead_h], outline=RULE, width=1)
         d.rectangle([x, lead_y, x + w, lead_y + 4], fill=color)
-        SCENES[kind](d, x + 1, lead_y + 5, w - 2, 112)
+        SCENES[kind](d, x + 1, lead_y + 5, w - 2, 100)
         tx = x + 12
-        d.text((tx, lead_y + 124), kicker, font=sans_b(11), fill=color)
-        hy = draw_wrap(d, headline, tx, lead_y + 140, w - 24, serif_b(22), INK, 25,
-                       max_lines=3)
-        draw_wrap(d, deck, tx, max(hy + 4, lead_y + 218), w - 24, sans(13), MUTED, 16,
-                  max_lines=2)
+        d.text((tx, lead_y + 112), kicker, font=sans_b(11), fill=color)
+        draw_wrap(d, headline, tx, lead_y + 128, w - 24, serif_b(22), INK, 24,
+                  max_lines=3)
+        d.text((tx, lead_y + 202), deck, font=sans(12), fill=MUTED)
+        d.text((tx, lead_y + 218), why, font=sans_b(12), fill=INK)
+        d.line([tx, lead_y + 236, x + w - 12, lead_y + 236], fill=RULE, width=1)
+        d.ellipse([tx, lead_y + 241, tx + 7, lead_y + 248], fill=color)
+        d.text((tx + 12, lead_y + 240), source, font=sans_b(9), fill=MUTED)
 
     # ---- ten small scenes
     sec_y = lead_y + lead_h + 12
@@ -563,21 +583,24 @@ def main():
     cols, gap = 5, 12
     cell_w = (CONTENT_W - gap * (cols - 1)) / cols
     cell_h = 128
-    for i, (kind, kicker, color, headline, detail) in enumerate(SMALL):
+    for i, (kind, kicker, color, headline, detail, source) in enumerate(SMALL):
         col, row = i % cols, i // cols
         x = MARGIN + col * (cell_w + gap)
         y = grid_y + row * (cell_h + 10)
         d.rectangle([x, y, x + cell_w, y + cell_h], outline=RULE, width=1)
-        SCENES[kind](d, x + 1, y + 1, int(cell_w) - 2, 54)
+        SCENES[kind](d, x + 1, y + 1, int(cell_w) - 2, 50)
         tx = x + 8
-        d.text((tx, y + 59), kicker, font=sans_b(9), fill=color)
-        hy = draw_wrap(d, headline, tx, y + 72, cell_w - 16, sans_b(14), INK, 16,
+        d.text((tx, y + 55), kicker, font=sans_b(9), fill=color)
+        hy = draw_wrap(d, headline, tx, y + 67, cell_w - 16, sans_b(14), INK, 15,
                        max_lines=2)
-        draw_wrap(d, detail, tx, hy + 1, cell_w - 16, sans(12), MUTED, 14, max_lines=1)
+        d.text((tx, hy + 1), detail, font=sans(11), fill=MUTED)
+        d.line([tx, y + cell_h - 15, x + cell_w - 8, y + cell_h - 15], fill=RULE, width=1)
+        d.ellipse([tx, y + cell_h - 11, tx + 6, y + cell_h - 5], fill=color)
+        d.text((tx + 10, y + cell_h - 12), source, font=sans_b(8), fill=MUTED)
 
     # ---- brief panel: 23 one-line stories
-    brief_y = grid_y + 2 * cell_h + 10 + 12
-    brief_h = 252
+    brief_y = grid_y + 2 * cell_h + 10 + 10
+    brief_h = 260
     d.rectangle([MARGIN, brief_y, W - MARGIN, brief_y + brief_h], outline=INK, width=2)
     d.rectangle([MARGIN, brief_y, W - MARGIN, brief_y + 28], fill=INK)
     d.text((MARGIN + 12, brief_y + 6), "BRIEFING — 23 MORE STORIES",
@@ -585,7 +608,7 @@ def main():
     right_text(d, "one line each · region + source", W - MARGIN - 12, brief_y + 8,
                sans(11), (196, 188, 172))
     rows = 12
-    row_h = (brief_h - 38) / rows
+    row_h = (brief_h - 40) / rows
     col_xs = [MARGIN + 12, W // 2 + 12]
     col_w = CONTENT_W // 2 - 24
     d.line([W // 2, brief_y + 36, W // 2, brief_y + brief_h - 8], fill=RULE, width=1)
@@ -593,28 +616,30 @@ def main():
         col = 0 if i < rows else 1
         row = i if i < rows else i - rows
         x = col_xs[col]
-        y = brief_y + 36 + row * row_h
+        y = brief_y + 38 + row * row_h
         num = str(i + 14)
         d.ellipse([x, y + 1, x + 17, y + 18], fill=RED if i % 2 == 0 else BLUE)
         nw = text_w(d, num, sans_b(9))
         d.text((x + 8.5 - nw / 2, y + 4), num, font=sans_b(9), fill=WHITE)
         label_text = label + " — "
-        d.text((x + 23, y + 2), label_text, font=sans_b(12), fill=INK)
+        d.text((x + 23, y + 3), label_text, font=sans_b(12), fill=INK)
         lx = x + 23 + text_w(d, label_text, sans_b(12))
-        d.text((lx, y + 2), text, font=sans(12), fill=(52, 50, 48))
+        d.text((lx, y + 3), text, font=sans(12), fill=(52, 50, 48))
         if row < rows - 1:
             d.line([x, y + row_h - 2, x + col_w, y + row_h - 2], fill=(226, 220, 204),
                    width=1)
 
     # ---- footer
-    foot_y = brief_y + brief_h + 10
+    foot_y = brief_y + brief_h + 8
     d.line([MARGIN, foot_y, W - MARGIN, foot_y], fill=INK, width=2)
-    d.text((MARGIN, foot_y + 8), "Excluded: anything not dated Thu 3 Dec 2026.",
-           font=sans(12), fill=MUTED)
-    right_text(d, "36 stories · 13 drawn scenes · all Thu 3 Dec 2026",
-               W - MARGIN, foot_y + 8, sans_b(12), INK)
-    d.text((MARGIN, foot_y + 28), "All scenes drawn in code · no photographs · no downloads",
+    d.text((MARGIN, foot_y + 7),
+           "Excluded, not 3 Dec: 2 Dec Kyiv embassy blast; Mauritania boat; "
+           "UAE quits Sudan Quad",
            font=sans(11), fill=MUTED)
+    d.text((MARGIN, foot_y + 26), "All scenes drawn in code · no photographs · no downloads",
+           font=sans(11), fill=MUTED)
+    right_text(d, "36 stories · 13 drawn scenes · all Thu 3 Dec 2026",
+               W - MARGIN, foot_y + 26, sans_b(12), INK)
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
     img.save(out, optimize=True)
